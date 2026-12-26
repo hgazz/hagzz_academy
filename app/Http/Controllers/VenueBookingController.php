@@ -150,7 +150,7 @@ class VenueBookingController extends Controller
         $approver = $data['discount_approved_by'] ?: (auth('academy')->user()?->name ?: 'الإدارة');
 
         $notes = $venueBooking->notes;
-        $noteEntry = 'خصم معتمد بقيمة: ' . number_format($data['discount_amount'], 2) . ' ج.م (السبب: ' . $data['discount_reason'] . ' - اعتماد: ' . $approver . ')';
+        $noteEntry = 'خصم معتمد بقيمة: ' . number_format($data['discount_amount'], 2) . ' ' . auth('academy')->user()->currency_symbol . ' (السبب: ' . $data['discount_reason'] . ' - اعتماد: ' . $approver . ')';
         $notes = trim(($notes ? $notes . ' | ' : '') . $noteEntry);
 
         $venueBooking->update([
@@ -175,7 +175,7 @@ class VenueBookingController extends Controller
         $prevDiscount = number_format((float) $venueBooking->discount_amount, 2);
         $reverser = auth('academy')->user()?->name ?: 'الإدارة';
         $notes = $venueBooking->notes;
-        $notes = trim(($notes ? $notes . ' | ' : '') . 'تم استرداد وإلغاء خصم سابق بقيمة: ' . $prevDiscount . ' ج.م بواسطة: ' . $reverser);
+        $notes = trim(($notes ? $notes . ' | ' : '') . 'تم استرداد وإلغاء خصم سابق بقيمة: ' . $prevDiscount . ' ' . auth('academy')->user()->currency_symbol . ' بواسطة: ' . $reverser);
 
         $venueBooking->update([
             'discount_amount' => 0,

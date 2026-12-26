@@ -3,6 +3,7 @@
     $paper = request('paper', 'pos');
     $pageSize = $paper === 'pos' ? '80mm auto' : 'A4';
     $pageMargin = $paper === 'pos' ? '3mm' : '10mm';
+    $currencySymbol = auth('academy')->user()->currency_symbol;
     $money = fn ($v) => number_format((float) $v, 2);
 
     $diff = (float) $shiftClosing->cash_difference;
@@ -13,18 +14,18 @@
         . "🏷️ *الوردية:* {$shiftClosing->shift_title}\n"
         . "👤 *مسؤول الوردية:* {$shiftClosing->closed_by_name}\n"
         . "⏰ *التوقيت:* {$shiftClosing->started_at->format('Y-m-d H:i')} — {$shiftClosing->closed_at->format('H:i')}\n\n"
-        . "💵 *مقبوضات الكاش:* " . $money($shiftClosing->total_cash_system) . " EGP\n";
+        . "💵 *مقبوضات الكاش:* " . $money($shiftClosing->total_cash_system) . " {$currencySymbol}\n";
     if ((float) $shiftClosing->total_cash_expenses_system > 0) {
-        $waMessage .= "💸 *مصروفات الكاش (من الدرج):* -" . $money($shiftClosing->total_cash_expenses_system) . " EGP\n";
+        $waMessage .= "💸 *مصروفات الكاش (من الدرج):* -" . $money($shiftClosing->total_cash_expenses_system) . " {$currencySymbol}\n";
     }
     $expectedCashVal = (float) ($shiftClosing->net_cash_expected_system > 0 ? $shiftClosing->net_cash_expected_system : max(0, $shiftClosing->total_cash_system - $shiftClosing->total_cash_expenses_system));
-    $waMessage .= "🎯 *صافي الكاش المطلوب بالدرج:* " . $money($expectedCashVal) . " EGP\n"
-        . "💰 *الكاش الفعلي بالدرج:* " . $money($shiftClosing->actual_cash_counted) . " EGP\n"
-        . "⚖️ *الفارق:* " . ($diff >= 0 ? '+' : '') . $money($diff) . " EGP\n"
-        . "💳 *البطاقات / POS:* " . $money($shiftClosing->total_card_system) . " EGP\n"
-        . "📱 *إنستاباي / محافظ:* " . $money($shiftClosing->total_instapay_system) . " EGP\n"
-        . "🎁 *الخصومات المعتمدة:* " . $money($shiftClosing->total_discounts_system) . " EGP\n"
-        . "🌟 *إجمالي التحصيلات الكلية:* " . $money($shiftClosing->total_collected_system) . " EGP\n\n"
+    $waMessage .= "🎯 *صافي الكاش المطلوب بالدرج:* " . $money($expectedCashVal) . " {$currencySymbol}\n"
+        . "💰 *الكاش الفعلي بالدرج:* " . $money($shiftClosing->actual_cash_counted) . " {$currencySymbol}\n"
+        . "⚖️ *الفارق:* " . ($diff >= 0 ? '+' : '') . $money($diff) . " {$currencySymbol}\n"
+        . "💳 *البطاقات / POS:* " . $money($shiftClosing->total_card_system) . " {$currencySymbol}\n"
+        . "📱 *إنستاباي / محافظ:* " . $money($shiftClosing->total_instapay_system) . " {$currencySymbol}\n"
+        . "🎁 *الخصومات المعتمدة:* " . $money($shiftClosing->total_discounts_system) . " {$currencySymbol}\n"
+        . "🌟 *إجمالي التحصيلات الكلية:* " . $money($shiftClosing->total_collected_system) . " {$currencySymbol}\n\n"
         . "تم الاعتماد والإغلاق بنجاح عبر منصة Hagzz.";
 
     $waUrl = 'https://api.whatsapp.com/send?text=' . urlencode($waMessage);
@@ -122,9 +123,9 @@
             @if($diff == 0)
                 {{ $ar ? '✅ الكاش الفعلي مطابق تماماً لكاش النظام' : '✅ Cash Drawer Perfectly Balanced' }}
             @elseif($diff > 0)
-                {{ $ar ? '➕ يوجد زيادة في الكاش: +' . $money($diff) . ' EGP' : '➕ Cash Surplus: +' . $money($diff) . ' EGP' }}
+                {{ $ar ? '➕ يوجد زيادة في الكاش: +' . $money($diff) . ' ' . $currencySymbol : '➕ Cash Surplus: +' . $money($diff) . ' ' . $currencySymbol }}
             @else
-                {{ $ar ? '⚠️ يوجد عجز في الكاش: ' . $money($diff) . ' EGP' : '⚠️ Cash Shortage: ' . $money($diff) . ' EGP' }}
+                {{ $ar ? '⚠️ يوجد عجز في الكاش: ' . $money($diff) . ' ' . $currencySymbol : '⚠️ Cash Shortage: ' . $money($diff) . ' ' . $currencySymbol }}
             @endif
         </div>
 
@@ -138,57 +139,57 @@
             <tbody>
                 <tr>
                     <td>💵 {{ $ar ? 'إجمالي مقبوضات الكاش' : 'Cash Collected (In)' }}</td>
-                    <td>+{{ $money($shiftClosing->total_cash_system) }} EGP</td>
+                    <td>+{{ $money($shiftClosing->total_cash_system) }} {{ $currencySymbol }}</td>
                 </tr>
                 @if((float) $shiftClosing->total_cash_expenses_system > 0)
                     <tr style="color:#b91c1c;">
                         <td>💸 {{ $ar ? 'مصروفات الكاش (من الدرج)' : 'Cash Expenses (Drawer Out)' }}</td>
-                        <td>-{{ $money($shiftClosing->total_cash_expenses_system) }} EGP</td>
+                        <td>-{{ $money($shiftClosing->total_cash_expenses_system) }} {{ $currencySymbol }}</td>
                     </tr>
                 @endif
                 <tr style="background:#f8fafc; font-weight:bold;">
                     <td>🎯 {{ $ar ? 'صافي الكاش المطلوب بالدرج' : 'Net Expected Drawer Cash' }}</td>
-                    <td>{{ $money($expectedCashVal) }} EGP</td>
+                    <td>{{ $money($expectedCashVal) }} {{ $currencySymbol }}</td>
                 </tr>
                 <tr style="background:#f0fdf4; font-weight:bold;">
                     <td>💰 {{ $ar ? 'الكاش الفعلي المستلم بالدرج' : 'Actual Cash Counted' }}</td>
-                    <td>{{ $money($shiftClosing->actual_cash_counted) }} EGP</td>
+                    <td>{{ $money($shiftClosing->actual_cash_counted) }} {{ $currencySymbol }}</td>
                 </tr>
                 <tr>
                     <td>💳 {{ $ar ? 'البطاقات / نقاط البيع (POS)' : 'Card / POS' }}</td>
-                    <td>{{ $money($shiftClosing->total_card_system) }} EGP</td>
+                    <td>{{ $money($shiftClosing->total_card_system) }} {{ $currencySymbol }}</td>
                 </tr>
                 <tr>
                     <td>📱 {{ $ar ? 'إنستا باي (InstaPay)' : 'InstaPay' }}</td>
-                    <td>{{ $money($shiftClosing->total_instapay_system) }} EGP</td>
+                    <td>{{ $money($shiftClosing->total_instapay_system) }} {{ $currencySymbol }}</td>
                 </tr>
                 @if($shiftClosing->total_fawry_system > 0)
                     <tr>
                         <td>⚡ {{ $ar ? 'فوري (Fawry)' : 'Fawry' }}</td>
-                        <td>{{ $money($shiftClosing->total_fawry_system) }} EGP</td>
+                        <td>{{ $money($shiftClosing->total_fawry_system) }} {{ $currencySymbol }}</td>
                     </tr>
                 @endif
                 @if($shiftClosing->total_bank_system > 0)
                     <tr>
                         <td>🏦 {{ $ar ? 'تحويل بنكي' : 'Bank Transfer' }}</td>
-                        <td>{{ $money($shiftClosing->total_bank_system) }} EGP</td>
+                        <td>{{ $money($shiftClosing->total_bank_system) }} {{ $currencySymbol }}</td>
                     </tr>
                 @endif
                 @if($shiftClosing->total_other_system > 0)
                     <tr>
                         <td>🔄 {{ $ar ? 'طرق دفع أخرى' : 'Other Methods' }}</td>
-                        <td>{{ $money($shiftClosing->total_other_system) }} EGP</td>
+                        <td>{{ $money($shiftClosing->total_other_system) }} {{ $currencySymbol }}</td>
                     </tr>
                 @endif
                 @if($shiftClosing->total_discounts_system > 0)
                     <tr style="color:#7e22ce;">
                         <td>🎁 {{ $ar ? 'الخصومات والتسويات المعتمدة' : 'Approved Discounts' }}</td>
-                        <td>- {{ $money($shiftClosing->total_discounts_system) }} EGP</td>
+                        <td>- {{ $money($shiftClosing->total_discounts_system) }} {{ $currencySymbol }}</td>
                     </tr>
                 @endif
                 <tr class="grand-total">
                     <td>🌟 {{ $ar ? 'إجمالي تحصيلات الوردية' : 'Total Shift Collections' }}</td>
-                    <td>{{ $money($shiftClosing->total_collected_system) }} EGP</td>
+                    <td>{{ $money($shiftClosing->total_collected_system) }} {{ $currencySymbol }}</td>
                 </tr>
             </tbody>
         </table>

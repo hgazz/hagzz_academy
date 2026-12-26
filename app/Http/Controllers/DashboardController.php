@@ -1135,6 +1135,7 @@ class DashboardController extends Controller
     private function getCoachesFinancialSummary(int $academyId): array
     {
         $coaches = Coach::where('academy_id', $academyId)->get();
+        $currency = auth('academy')->user()->currency_symbol;
         $isAr = app()->getLocale() === 'ar';
         $items = [];
         $totalCoachCost = 0.0;
@@ -1186,13 +1187,13 @@ class DashboardController extends Controller
             if ($compType === 'session') {
                 $sessionCount = $conductedSessions > 0 ? $conductedSessions : max(1, ($assignedGroups->count() + $assignedTrainings->count()) * 4);
                 $coachCost = $compVal > 0 ? ($sessionCount * $compVal) : 0;
-                $compLabel = number_format($compVal, 2) . ($isAr ? ' ج.م / للحصة' : ' EGP / session');
+                $compLabel = number_format($compVal, 2) . ' ' . $currency . ($isAr ? ' / للحصة' : ' / session');
             } elseif ($compType === 'percentage') {
                 $coachCost = ($totalCollected * $compVal) / 100;
                 $compLabel = $compVal . ($isAr ? '% من الإيراد' : '% of revenue');
             } else {
                 $coachCost = $compVal; // fixed monthly salary
-                $compLabel = number_format($compVal, 2) . ($isAr ? ' ج.م راتب شهري' : ' EGP salary');
+                $compLabel = number_format($compVal, 2) . ' ' . $currency . ($isAr ? ' راتب شهري' : ' salary');
             }
 
             $actualPaid = (float) \App\Models\PartnerExpense::where('academy_id', $academyId)

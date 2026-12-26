@@ -570,6 +570,9 @@ class PartnerStudentController extends Controller
             if (!empty($academy?->currency)) {
                 return $academy->currency;
             }
+            if (!empty($academy?->country?->currency_code)) {
+                return $academy->currency_symbol;
+            }
 
             $addr = \App\Models\Address::where('academy_id', $academyId)->with('country')->first();
             if (!empty($addr?->country?->currency)) {

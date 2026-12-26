@@ -1,4 +1,5 @@
 @extends('Academy.Layouts.master')
+@php $currencySymbol = auth('academy')->user()->currency_symbol; @endphp
 
 @section('title', app()->getLocale() === 'ar' ? 'تقفيل الوردية وصندوق الكاش (Z-Report)' : 'Shift Closings & Cash Register')
 
@@ -59,10 +60,10 @@
                             <small class="text-muted">{{ $closing->started_at->format('H:i') }} - {{ $closing->closed_at->format('H:i') }}</small>
                         </td>
                         <td class="text-nowrap fw-bold text-dark">
-                            {{ number_format($closing->total_cash_system, 2) }} EGP
+                            {{ number_format($closing->total_cash_system, 2) }} {{ $currencySymbol }}
                         </td>
                         <td class="text-nowrap fw-bold text-success">
-                            {{ number_format($closing->actual_cash_counted, 2) }} EGP
+                            {{ number_format($closing->actual_cash_counted, 2) }} {{ $currencySymbol }}
                         </td>
                         <td class="text-nowrap">
                             @if($diff == 0)
@@ -80,7 +81,7 @@
                             @endif
                         </td>
                         <td class="text-nowrap fw-bold" style="color:#0f766e; font-size:14px;">
-                            {{ number_format($closing->total_collected_system, 2) }} EGP
+                            {{ number_format($closing->total_collected_system, 2) }} {{ $currencySymbol }}
                         </td>
                         <td class="text-center text-nowrap">
                             <a href="{{ route('academy.shift-closings.show', $closing) }}" class="btn btn-sm btn-outline-primary d-inline-flex align-items-center gap-1">

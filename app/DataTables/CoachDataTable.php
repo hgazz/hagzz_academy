@@ -84,13 +84,13 @@ class CoachDataTable extends DataTable
 
                 if ($type === 'session') {
                     return '<span class="badge" style="background:#e0f2fe; color:#0369a1; border:1px solid #bae6fd; font-weight:700; font-size:12px;">'
-                        . '<i class="fa-solid fa-futbol me-1"></i> ' . ($isAr ? 'حصة: ' : 'Session: ') . number_format($val, 2) . ' EGP</span>';
+                        . '<i class="fa-solid fa-futbol me-1"></i> ' . ($isAr ? 'حصة: ' : 'Session: ') . number_format($val, 2) . ' ' . auth('academy')->user()->currency_symbol . '</span>';
                 } elseif ($type === 'percentage') {
                     return '<span class="badge" style="background:#f3e8ff; color:#7e22ce; border:1px solid #d8b4fe; font-weight:700; font-size:12px;">'
                         . '<i class="fa-solid fa-percent me-1"></i> ' . ($isAr ? 'نسبة: ' : 'Ratio: ') . $val . '%</span>';
                 } else {
                     return '<span class="badge" style="background:#dcfce7; color:#15803d; border:1px solid #bbf7d0; font-weight:700; font-size:12px;">'
-                        . '<i class="fa-solid fa-money-bill me-1"></i> ' . ($isAr ? 'مرتب: ' : 'Salary: ') . number_format($val, 2) . ' EGP</span>';
+                        . '<i class="fa-solid fa-money-bill me-1"></i> ' . ($isAr ? 'مرتب: ' : 'Salary: ') . number_format($val, 2) . ' ' . auth('academy')->user()->currency_symbol . '</span>';
                 }
             })
             ->addColumn('actions', function (Coach $coach) {

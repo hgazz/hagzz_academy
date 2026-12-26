@@ -1,4 +1,5 @@
 @extends('Academy.Layouts.master')
+@php $currencySymbol = auth('academy')->user()->currency_symbol; @endphp
 
 @section('title', trans('admin.venues.bookings'))
 
@@ -201,7 +202,7 @@
                                         . "📍 الملعب: " . ($booking->space?->name ?: '-') . "\n"
                                         . "📅 التاريخ: " . optional($booking->starts_at)->format('Y-m-d') . "\n"
                                         . "⏰ التوقيت: " . optional($booking->starts_at)->format('H:i') . " إلى " . optional($booking->ends_at)->format('H:i') . "\n"
-                                        . ($remaining > 0 ? "💰 المبلغ المتبقي للسداد: " . number_format($remaining, 2) . " EGP\n" : "✅ الحجز مسدد بالكامل\n")
+                                        . ($remaining > 0 ? "💰 المبلغ المتبقي للسداد: " . number_format($remaining, 2) . " {$currencySymbol}\n" : "✅ الحجز مسدد بالكامل\n")
                                         . "📄 رابط الفاتورة والتفاصيل:\n" . $publicInvUrl . "\n\nنتمنى لك وقتاً ممتعاً! ⚽";
                                     $remWaLink = 'https://api.whatsapp.com/send?phone=' . $cPhone . '&text=' . urlencode($remText);
                                 @endphp
@@ -296,7 +297,7 @@
                         <label class="form-label fw-bold">{{ app()->getLocale() === 'ar' ? 'المبلغ المحصل الآن:' : 'Amount Collected Now:' }} <span class="text-danger">*</span></label>
                         <div class="input-group">
                             <input type="number" step="0.01" min="0.01" class="form-control form-control-lg fw-bold text-success" name="amount" id="modalAmountInput" required>
-                            <span class="input-group-text fw-bold">EGP</span>
+                            <span class="input-group-text fw-bold">{{ $currencySymbol }}</span>
                         </div>
                     </div>
 
@@ -361,7 +362,7 @@
                         <label class="form-label fw-bold">{{ app()->getLocale() === 'ar' ? 'قيمة الخصم المعتمد:' : 'Discount Amount:' }} <span class="text-danger">*</span></label>
                         <div class="input-group">
                             <input type="number" step="0.01" min="0.01" class="form-control form-control-lg fw-bold" style="color:#7e22ce;" name="discount_amount" id="discModalAmountInput" required>
-                            <span class="input-group-text fw-bold">EGP</span>
+                            <span class="input-group-text fw-bold">{{ $currencySymbol }}</span>
                         </div>
                         <small class="text-muted">{{ app()->getLocale() === 'ar' ? 'يمكنك خصم كامل المتبقي أو جزء منه.' : 'You can discount full or partial remaining.' }}</small>
                     </div>

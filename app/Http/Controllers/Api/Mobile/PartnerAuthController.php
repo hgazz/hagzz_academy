@@ -341,7 +341,7 @@ class PartnerAuthController extends Controller
             'owner_name' => $academy->owner_name ?: 'مدير الأكاديمية',
             'email' => $academy->email,
             'phone' => $academy->phone,
-            'currency' => $academy->currency ?: 'ر.س',
+            'currency' => $academy->currency ?: $academy->currency_symbol,
             'logo' => $logoUrl,
             'image' => $logoUrl,
             'contract_number' => $academy->contract_number,

@@ -1,3 +1,4 @@
+@php $currencySymbol = auth('academy')->user()->currency_symbol; @endphp
 @php($profileArabic = app()->getLocale() === 'ar')
 @once
 <style>
@@ -161,7 +162,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  const labels={phone:ar?'الهاتف':'Phone',email:ar?'البريد الإلكتروني':'Email',gender:ar?'النوع':'Gender',birth:ar?'تاريخ الميلاد':'Birth date',age:ar?'العمر':'Age',location:ar?'العنوان':'Location',guardian:ar?(isGym?'جهة الطوارئ':'اسم ولي الأمر'):'Emergency Contact',guardianPhone:ar?(isGym?'هاتف الطوارئ':'هاتف ولي الأمر'):'Emergency phone',groups:ar?(isGym?'باقات التدريب / الاشتراكات':'المجموعات'):'Groups / Plans',due:ar?'إجمالي المستحق':'Total due',paid:ar?'إجمالي المدفوع':'Total paid',discount:ar?'إجمالي الخصومات':'Total discounts',remaining:ar?'إجمالي المتبقي':'Total remaining',present:ar?'حضور':'Present',late:ar?'تأخير':'Late',absent:ar?'غياب':'Absent',excused:ar?'غياب بعذر':'Excused',total:ar?'الإجمالي':'Total',day:ar?'يوم':'days',year:ar?'سنة':'years',none:ar?'غير مسجل':'Not recorded',paidState:ar?'مدفوع':'Paid',partialState:ar?'جزئي':'Partial',unpaidState:ar?'غير مدفوع':'Unpaid'};
  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]));
  const fact=(label,value,extraClass='')=>'<div class="spm-fact"><span>'+esc(label)+'</span><strong class="'+extraClass+'">'+esc(value||labels.none)+'</strong></div>';
- const money=v=>Number(v||0).toLocaleString(ar?'ar-EG':'en-US',{minimumFractionDigits:2,maximumFractionDigits:2}) + ' EGP';
+ const money=v=>Number(v||0).toLocaleString(ar?'ar-EG':'en-US',{minimumFractionDigits:2,maximumFractionDigits:2}) + ' ' + @json($currencySymbol);
  
  document.querySelectorAll('[data-student-profile-url]').forEach(button=>button.addEventListener('click',async()=>{
    loading.classList.remove('d-none');error.classList.add('d-none');content.classList.add('d-none');modal.show();

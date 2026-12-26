@@ -306,10 +306,10 @@ return [
         'active_bookings' => 'Active Bookings',
         'compensation_type' => 'Compensation & Contract System',
         'compensation_value' => 'Rate / Value',
-        'salary' => 'Fixed Monthly Salary (EGP)',
+        'salary' => 'Fixed Monthly Salary',
         'percentage' => 'Percentage of Training Revenue (%)',
-        'session' => 'Per Session / Class (EGP)',
-        'session_rate' => 'Rate per Session (EGP)',
+        'session' => 'Per Session / Class',
+        'session_rate' => 'Rate per Session',
     ],
     'profile'=>[
         'profile'=>'Profile',

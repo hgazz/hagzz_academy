@@ -342,7 +342,7 @@ class FacilityTerminology
                 'admin.coaches.select_sport' => 'اختر التخصص / النشاط التدريبي',
                 'admin.coaches.compensation_type' => 'نظام الاستحقاق المالي للكابتن',
                 'admin.coaches.session' => 'نظام الحصة / جلسة التدريب الخاص (PT)',
-                'admin.coaches.session_rate' => 'سعر حصة PT للكابتن (ج.م)',
+                'admin.coaches.session_rate' => 'سعر حصة PT للكابتن',
                 'admin.coaches.total_bookings' => 'إجمالي المشتركين مع الكابتن',
                 'admin.coaches.active_bookings' => 'الاشتراكات النشطة مع الكابتن',
                 'admin.coaches.error_delete' => 'غير مسموح بحذف هذا الكابتن لوجود باقات مرتبطة به',
@@ -494,7 +494,7 @@ class FacilityTerminology
                 'admin.coaches.select_sport' => 'اختر التخصص الطبي / العلاجي',
                 'admin.coaches.compensation_type' => 'نظام الاستحقاق المالي للأخصائي',
                 'admin.coaches.session' => 'نظام الجلسة العلاجية',
-                'admin.coaches.session_rate' => 'سعر الجلسة للأخصائي (ج.م)',
+                'admin.coaches.session_rate' => 'سعر الجلسة للأخصائي',
 
                 // ── الخدمات والجلسات ──────────────────────────
                 'admin.training.training' => 'الخدمات والجلسات العلاجية',

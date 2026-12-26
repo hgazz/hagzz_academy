@@ -1,4 +1,5 @@
 @extends('Academy.Layouts.master')
+@php $currencySymbol = auth('academy')->user()->currency_symbol; @endphp
 
 @section('title', trans('admin.student_management.subscriptions'))
 
@@ -223,7 +224,7 @@
                                                         . "نود تذكيركم ببيانات اشتراك الطالب:\n"
                                                         . "🏅 المجموعة: " . ($subscription->group?->name ?: '-') . "\n"
                                                         . "📅 فترة الاشتراك: " . optional($subscription->starts_on)->format('Y-m-d') . " إلى " . optional($subscription->ends_on)->format('Y-m-d') . "\n"
-                                                        . ($remaining > 0 ? "💰 المبلغ المتبقي المطلوب: " . number_format($remaining, 2) . " EGP\n" : "✅ الاشتراك مسدد بالكامل\n")
+                                                        . ($remaining > 0 ? "💰 المبلغ المتبقي المطلوب: " . number_format($remaining, 2) . " {$currencySymbol}\n" : "✅ الاشتراك مسدد بالكامل\n")
                                                         . "📄 رابط الفاتورة الإلكترونية والتفاصيل:\n" . $subPublicUrl . "\n\nشكراً لثقتكم بنا! 🌟";
                                                     $subRemWaLink = 'https://api.whatsapp.com/send?phone=' . $sPhone . '&text=' . urlencode($subRemText);
                                                 @endphp
@@ -312,7 +313,7 @@
                             <label class="form-label fw-bold">{{ app()->getLocale() === 'ar' ? 'المبلغ المحصل الآن:' : 'Amount Collected Now:' }} <span class="text-danger">*</span></label>
                             <div class="input-group">
                                 <input type="number" step="0.01" min="0.01" class="form-control form-control-lg fw-bold text-success" name="amount" id="subModalAmountInput" required>
-                                <span class="input-group-text fw-bold">EGP</span>
+                                <span class="input-group-text fw-bold">{{ $currencySymbol }}</span>
                             </div>
                         </div>
 
@@ -382,7 +383,7 @@
                             <label class="form-label fw-bold">{{ app()->getLocale() === 'ar' ? 'قيمة الخصم المعتمد:' : 'Discount Amount:' }} <span class="text-danger">*</span></label>
                             <div class="input-group">
                                 <input type="number" step="0.01" min="0.01" class="form-control form-control-lg fw-bold" style="color:#7e22ce;" name="discount_amount" id="discSubModalAmountInput" required>
-                                <span class="input-group-text fw-bold">EGP</span>
+                                <span class="input-group-text fw-bold">{{ $currencySymbol }}</span>
                             </div>
                         </div>
 

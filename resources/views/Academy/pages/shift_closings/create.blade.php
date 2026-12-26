@@ -1,4 +1,5 @@
 @extends('Academy.Layouts.master')
+@php $currencySymbol = auth('academy')->user()->currency_symbol; @endphp
 
 @section('title', app()->getLocale() === 'ar' ? 'تقفيل الوردية الحالية' : 'Close Current Shift')
 
@@ -72,7 +73,7 @@
                                 <span>{{ app()->getLocale() === 'ar' ? 'صافي الكاش المطلوب بالدرج' : 'Net Cash Expected' }}</span>
                             </div>
                             <div class="metric-value text-success" style="color:#047857 !important;" id="sysCashValue">
-                                {{ number_format($metrics['net_expected_cash'], 2) }} <span class="metric-currency">EGP</span>
+                                {{ number_format($metrics['net_expected_cash'], 2) }} <span class="metric-currency">{{ $currencySymbol }}</span>
                             </div>
                             <div class="mt-2 pt-2 border-top d-flex justify-content-between align-items-center" style="font-size: 11px;">
                                 <span class="text-success"><i class="fa-solid fa-arrow-down me-1"></i> {{ app()->getLocale() === 'ar' ? 'مقبوض:' : 'In:' }} +{{ number_format($metrics['cash_in'], 2) }}</span>
@@ -89,7 +90,7 @@
                                 <span>{{ app()->getLocale() === 'ar' ? 'البطاقات / فيزا (POS)' : 'Card / POS' }}</span>
                             </div>
                             <div class="metric-value text-primary" style="color:#1d4ed8 !important;">
-                                {{ number_format($metrics['card'], 2) }} <span class="metric-currency">EGP</span>
+                                {{ number_format($metrics['card'], 2) }} <span class="metric-currency">{{ $currencySymbol }}</span>
                             </div>
                             <div class="mt-2 pt-2 border-top text-muted" style="font-size: 11px;">
                                 <i class="fa-solid fa-building me-1"></i> {{ app()->getLocale() === 'ar' ? 'مباشرة للحساب البنكي' : 'Direct to Bank' }}
@@ -105,7 +106,7 @@
                                 <span>{{ app()->getLocale() === 'ar' ? 'إنستا باي (InstaPay)' : 'InstaPay' }}</span>
                             </div>
                             <div class="metric-value" style="color:#6d28d9 !important;">
-                                {{ number_format($metrics['instapay'], 2) }} <span class="metric-currency">EGP</span>
+                                {{ number_format($metrics['instapay'], 2) }} <span class="metric-currency">{{ $currencySymbol }}</span>
                             </div>
                             <div class="mt-2 pt-2 border-top text-muted" style="font-size: 11px;">
                                 <i class="fa-solid fa-bolt me-1"></i> {{ app()->getLocale() === 'ar' ? 'تحويلات رقمية فورية' : 'Instant Transfers' }}
@@ -121,7 +122,7 @@
                                 <span>{{ app()->getLocale() === 'ar' ? 'فوري / تحويلات أخرى' : 'Fawry / Transfers' }}</span>
                             </div>
                             <div class="metric-value" style="color:#b45309 !important;">
-                                {{ number_format($metrics['fawry'] + $metrics['bank_transfer'] + $metrics['other'], 2) }} <span class="metric-currency">EGP</span>
+                                {{ number_format($metrics['fawry'] + $metrics['bank_transfer'] + $metrics['other'], 2) }} <span class="metric-currency">{{ $currencySymbol }}</span>
                             </div>
                             <div class="mt-2 pt-2 border-top text-muted" style="font-size: 11px;">
                                 <i class="fa-solid fa-receipt me-1"></i> {{ app()->getLocale() === 'ar' ? 'فوري وبنوك وقنوات إضافية' : 'Fawry & Other' }}
@@ -135,23 +136,23 @@
                     <div class="card-body p-3">
                         <div class="d-flex justify-content-between align-items-center mb-1 px-2">
                             <span class="fs-6 text-muted fw-bold">{{ app()->getLocale() === 'ar' ? 'إجمالي المقبوضات الكلية:' : 'Total Shift Collections:' }}</span>
-                            <span class="fw-bold fs-6 text-success">+ {{ number_format($metrics['total_collected'], 2) }} EGP</span>
+                            <span class="fw-bold fs-6 text-success">+ {{ number_format($metrics['total_collected'], 2) }} {{ $currencySymbol }}</span>
                         </div>
                         @if($metrics['total_expenses'] > 0)
                             <div class="d-flex justify-content-between align-items-center mb-1 px-2">
                                 <span class="fs-6 text-muted fw-bold">{{ app()->getLocale() === 'ar' ? 'إجمالي المصروفات المنصرفة بالوردية:' : 'Shift Expenses Paid Out:' }}</span>
-                                <span class="fw-bold fs-6 text-danger">- {{ number_format($metrics['total_expenses'], 2) }} EGP</span>
+                                <span class="fw-bold fs-6 text-danger">- {{ number_format($metrics['total_expenses'], 2) }} {{ $currencySymbol }}</span>
                             </div>
                         @endif
                         @if($metrics['discounts'] > 0)
                             <div class="d-flex justify-content-between align-items-center mb-2 px-2">
                                 <span class="fs-6 text-muted fw-bold">{{ app()->getLocale() === 'ar' ? 'الخصومات والتسويات المعتمدة:' : 'Approved Discounts:' }}</span>
-                                <span class="fw-bold fs-6" style="color:#7e22ce;">- {{ number_format($metrics['discounts'], 2) }} EGP</span>
+                                <span class="fw-bold fs-6" style="color:#7e22ce;">- {{ number_format($metrics['discounts'], 2) }} {{ $currencySymbol }}</span>
                             </div>
                         @endif
                         <div class="d-flex justify-content-between align-items-center p-3 rounded" style="background:#f0fdf4; border: 1px solid #bbf7d0;">
                             <span class="fs-5 fw-bold text-dark">{{ app()->getLocale() === 'ar' ? 'صافي سيولة / دخل الوردية:' : 'Net Shift Income / Liquidity:' }}</span>
-                            <span class="fs-4 fw-bold text-success">{{ number_format($metrics['net_total_shift'], 2) }} EGP</span>
+                            <span class="fs-4 fw-bold text-success">{{ number_format($metrics['net_total_shift'], 2) }} {{ $currencySymbol }}</span>
                         </div>
                     </div>
                 </div>
@@ -265,7 +266,7 @@
                             <label class="form-label fw-bold fs-6 text-dark">{{ app()->getLocale() === 'ar' ? 'الكاش الفعلي الموجود في الدرج (العد اليدوي):' : 'Actual Cash in Drawer:' }} <span class="text-danger">*</span></label>
                             <div class="input-group input-group-lg">
                                 <input type="number" step="0.01" min="0" class="form-control fw-bold text-success fs-4 bg-white" name="actual_cash_counted" id="actualCashInput" placeholder="0.00" required oninput="calculateDifference()">
-                                <span class="input-group-text fw-bold">EGP</span>
+                                <span class="input-group-text fw-bold">{{ $currencySymbol }}</span>
                             </div>
                             <div class="mt-2 text-end">
                                 <button type="button" class="btn btn-sm btn-link p-0 text-decoration-none fw-bold" onclick="document.getElementById('actualCashInput').value = {{ $metrics['net_expected_cash'] }}; calculateDifference();">
@@ -302,6 +303,7 @@
 @push('js')
 <script>
     const sysCash = {{ (float) $metrics['net_expected_cash'] }};
+    const currency = @json($currencySymbol);
     const isAr = {{ app()->getLocale() === 'ar' ? 'true' : 'false' }};
 
     function calculateDifference() {
@@ -318,13 +320,13 @@
 
         if (diff == 0) {
             diffAlert.className = 'alert alert-success py-2 mb-3 d-flex justify-content-between align-items-center';
-            diffText.textContent = isAr ? '✅ مطابق تماماً (0.00 EGP)' : '✅ Balanced (0.00 EGP)';
+            diffText.textContent = isAr ? '✅ مطابق تماماً (0.00 ' + currency + ')' : '✅ Balanced (0.00 ' + currency + ')';
         } else if (diff > 0) {
             diffAlert.className = 'alert alert-primary py-2 mb-3 d-flex justify-content-between align-items-center';
-            diffText.textContent = isAr ? '➕ زيادة في الكاش: +' + diff + ' EGP' : '➕ Surplus: +' + diff + ' EGP';
+            diffText.textContent = isAr ? '➕ زيادة في الكاش: +' + diff + ' ' + currency : '➕ Surplus: +' + diff + ' ' + currency;
         } else {
             diffAlert.className = 'alert alert-danger py-2 mb-3 d-flex justify-content-between align-items-center';
-            diffText.textContent = isAr ? '⚠️ عجز في الكاش: ' + diff + ' EGP' : '⚠️ Shortage: ' + diff + ' EGP';
+            diffText.textContent = isAr ? '⚠️ عجز في الكاش: ' + diff + ' ' + currency : '⚠️ Shortage: ' + diff + ' ' + currency;
         }
     }
 </script>

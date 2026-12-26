@@ -1,3 +1,4 @@
+@php $currencySymbol = auth('academy')->user()->currency_symbol; @endphp
 @push('css')
     <link href="{{ asset('assetsAdmin/src/assets/css/training-form-modern.css') }}" rel="stylesheet">
 @endpush
@@ -227,12 +228,12 @@
         <div class="form-grid">
             <div class="modern-field field-half">
                 <label for="price"><span>{{ trans('admin.training.price') }}</span><b>*</b></label>
-                <div class="input-shell has-suffix"><i data-feather="credit-card"></i><input type="number" value="{{ old('price', isset($training) ? $training->price : '') }}" id="price" name="price" min="1" data-required="true" placeholder="0"><span>{{ $isArabic ? 'ج.م' : 'EGP' }}</span></div>
+                <div class="input-shell has-suffix"><i data-feather="credit-card"></i><input type="number" value="{{ old('price', isset($training) ? $training->price : '') }}" id="price" name="price" min="1" data-required="true" placeholder="0"><span>{{ $currencySymbol }}</span></div>
                 @error('price')<span class="field-error"><i data-feather="alert-circle"></i>{{ $message }}</span>@enderror
             </div>
             <div class="modern-field field-half">
                 <label for="discount_price"><span>{{ trans('admin.training.discount') }}</span><b>*</b></label>
-                <div class="input-shell has-suffix"><i data-feather="tag"></i><input type="number" value="{{ old('discount_price', isset($training) ? $training->discount_price : 0) }}" id="discount_price" name="discount_price" min="0" data-required="true" placeholder="0"><span>{{ $isArabic ? 'ج.م' : 'EGP' }}</span></div>
+                <div class="input-shell has-suffix"><i data-feather="tag"></i><input type="number" value="{{ old('discount_price', isset($training) ? $training->discount_price : 0) }}" id="discount_price" name="discount_price" min="0" data-required="true" placeholder="0"><span>{{ $currencySymbol }}</span></div>
                 @error('discount_price')<span class="field-error"><i data-feather="alert-circle"></i>{{ $message }}</span>@enderror
             </div>
             <div class="modern-field field-full">

@@ -1,3 +1,4 @@
+@php $currencySymbol = auth('academy')->user()->currency_symbol; @endphp
 @push('css')
     <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
 @endpush
@@ -77,11 +78,11 @@
     <div class="col-md-6 mb-3">
         <label for="compensation_value" class="form-label fw-bold text-primary" id="compensation_value_label">
             @if($currentComp === 'session')
-                {{ $isArLocale ? 'سعر الحصة للمدرب (ج.م)' : 'Rate per session (EGP)' }}
+                {{ $isArLocale ? 'سعر الحصة للمدرب' : 'Rate per session' }} ({{ $currencySymbol }})
             @elseif($currentComp === 'percentage')
                 {{ $isArLocale ? 'النسبة المئوية للمدرب (%)' : 'Percentage Value (%)' }}
             @else
-                {{ $isArLocale ? 'قيمة المرتب الشهري (ج.م)' : 'Monthly Salary (EGP)' }}
+                {{ $isArLocale ? 'قيمة المرتب الشهري' : 'Monthly Salary' }} ({{ $currencySymbol }})
             @endif
             <span class="text-danger">*</span>
         </label>
@@ -176,15 +177,16 @@
             const label = document.getElementById('compensation_value_label');
             const help = document.getElementById('compensation_help_text');
             const isAr = "{{ app()->getLocale() }}" === 'ar';
+            const currency = @json($currencySymbol);
             if (select && label) {
                 if (select.value === 'session') {
-                    label.innerHTML = (isAr ? 'سعر الحصة للمدرب (ج.م)' : 'Rate per session (EGP)') + ' <span class="text-danger">*</span>';
+                    label.innerHTML = (isAr ? 'سعر الحصة للمدرب' : 'Rate per session') + ' (' + currency + ') <span class="text-danger">*</span>';
                     if (help) help.textContent = isAr ? 'المبلغ الذي يتقاضاه المدرب عن كل حصة أو تمرينة يدربها.' : 'Amount paid to coach per conducted training session.';
                 } else if (select.value === 'percentage') {
                     label.innerHTML = (isAr ? 'النسبة المئوية للمدرب (%)' : 'Percentage Value (%)') + ' <span class="text-danger">*</span>';
                     if (help) help.textContent = isAr ? 'النسبة المئوية من إجمالي رسوم واشتراكات التدريب (مثال: 30).' : 'Percentage of training revenue (e.g. 30).';
                 } else {
-                    label.innerHTML = (isAr ? 'قيمة المرتب الشهري (ج.م)' : 'Monthly Salary (EGP)') + ' <span class="text-danger">*</span>';
+                    label.innerHTML = (isAr ? 'قيمة المرتب الشهري' : 'Monthly Salary') + ' (' + currency + ') <span class="text-danger">*</span>';
                     if (help) help.textContent = isAr ? 'المرتب الشهري الثابت الذي يُصرف للمدرب شهرياً.' : 'Fixed monthly salary for the coach.';
                 }
             }

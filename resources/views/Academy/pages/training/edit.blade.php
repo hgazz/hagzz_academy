@@ -1,4 +1,5 @@
 @extends('Academy.Layouts.master')
+@php $currencySymbol = auth('academy')->user()->currency_symbol; @endphp
 
 @section('title', trans('admin.training.edit'))
 
@@ -65,7 +66,7 @@
                         <div class="preview-price">
                             <span>{{ trans('admin.training.price') }}</span>
                             <strong id="previewPrice">0</strong>
-                            <small>{{ $isArabic ? 'ج.م' : 'EGP' }}</small>
+                            <small>{{ $currencySymbol }}</small>
                         </div>
                     </div>
 
