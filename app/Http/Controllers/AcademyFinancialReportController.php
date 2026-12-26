@@ -25,6 +25,11 @@ class AcademyFinancialReportController extends Controller
         return (int) ($user?->academy_id ?? auth('academy')->id());
     }
 
+    private function currencySymbol(): string
+    {
+        return auth('academy')->user()->currency_symbol;
+    }
+
     public function index(Request $request)
     {
         $academyId = $this->getAcademyId();
@@ -96,6 +101,7 @@ class AcademyFinancialReportController extends Controller
 
         return view('Academy.pages.reports.financial', [
             'filters' => $filters,
+            'currency' => $this->currencySymbol(),
             'summary' => $summary,
             'breakdown' => $breakdown,
             'branches' => $branches,
@@ -561,6 +567,7 @@ class AcademyFinancialReportController extends Controller
      */
     private function getCoachReportData(int $academyId, array $filters): array
     {
+        $currency = $this->currencySymbol();
         $coaches = Coach::where('academy_id', $academyId)
             ->with(['sports', 'trainings.joins'])
             ->get();
@@ -608,13 +615,13 @@ class AcademyFinancialReportController extends Controller
             if ($compType === 'session') {
                 $sessionCount = $conductedSessions > 0 ? $conductedSessions : max(1, ($assignedGroups->count() + $assignedTrainings->count()) * 4);
                 $coachCost = $sessionCount * $compVal;
-                $compLabel = number_format($compVal, 2) . ($isAr ? ' ج.م / للحصة' : ' EGP / Session');
+                $compLabel = number_format($compVal, 2) . ' ' . $currency . ($isAr ? ' / للحصة' : ' / Session');
             } elseif ($compType === 'percentage') {
                 $coachCost = ($totalCollected * $compVal) / 100;
                 $compLabel = $compVal . ($isAr ? '% من التدريبات' : '% of Revenue');
             } else {
                 $coachCost = $compVal; // fixed monthly salary
-                $compLabel = number_format($compVal, 2) . ($isAr ? ' ج.م مرتب شهري' : ' EGP Salary');
+                $compLabel = number_format($compVal, 2) . ' ' . $currency . ($isAr ? ' مرتب شهري' : ' Salary');
             }
 
             // Actual payments disbursed to this coach recorded in PartnerExpense
